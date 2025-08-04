@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Yusa Ön Kayıt</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background-color: #0d0d0d;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 1s ease;
+    }
+    #splash h1 {
+      font-size: 2.5em;
+      background: linear-gradient(90deg, red, blue, green, purple, cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 3s linear infinite;
+    }
+    @keyframes glow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .screen { display: none; }
+    .active { display: block; }
+
+    /* Paket butonları: içi siyah, etrafı rgb dönen */
+    .paketler button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background-color: #0d0d0d;
+      color: white;
+      cursor: pointer;
+      position: relative;
+      transition: 0.4s;
+      z-index: 0;
+    }
+    .paketler button::before {
+      content: "";
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, red, blue, green, purple, cyan, red);
+      z-index: -1;
+      filter: blur(6px);
+      animation: glow-border 3s linear infinite;
+      border-radius: 12px;
+      opacity: 1;
+    }
+    .paketler button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Instagram butonu rgb çerçeve ve logo */
+    .insta-btn {
+      padding: 15px 30px;
+      margin: 10px auto;
+      font-size: 1em;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background-color: #1a1a1a;
+      color: white;
+      cursor: pointer;
+      position: relative;
+      transition: 0.4s;
+      display: inline-flex;
+      align-items: center;
+      z-index: 0;
+    }
+    .insta-btn::before {
+      content: "";
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, red, blue, green, purple, cyan, red);
+      z-index: -1;
+      filter: blur(6px);
+      animation: glow-border 3s linear infinite;
+      border-radius: 12px;
+      opacity: 1;
+    }
+
+    .insta-btn:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes glow-border {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 400px;
+      margin: 30px auto;
+    }
+    input {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background-color: #222;
+      color: white;
+    }
+    input:focus {
+      animation: rgb-border 2s linear infinite;
+    }
+    @keyframes rgb-border {
+      0% { box-shadow: 0 0 5px red; }
+      25% { box-shadow: 0 0 5px blue; }
+      50% { box-shadow: 0 0 5px green; }
+      75% { box-shadow: 0 0 5px cyan; }
+      100% { box-shadow: 0 0 5px red; }
+    }
+    .submit-btn {
+      padding: 12px;
+      background: linear-gradient(to right, red, blue, green);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .not { margin-top: 10px; font-size: 0.9em; color: #ccc; }
+
+    .icon {
+      vertical-align: middle;
+      margin-right: 8px;
+      height: 20px;
+    }
+
+    .bottom-buttons {
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="splash">
+    <h1>CREATOR-YUSA</h1>
+  </div>
+
+  <div id="secimEkrani" class="screen">
+    <h2>Bir site paketi seçin</h2>
+    <div class="paketler">
+      <button onclick="gosterForm('Başlangıç Sitesi')">Başlangıç Sitesi</button>
+      <button onclick="gosterForm('Orta Düzey Site')">Orta Düzey Site</button>
+      <button onclick="gosterForm('Profesyonel Site')">Profesyonel Site</button>
+    </div>
+    <div class="not">⚠️ Bu işlemler ön kayıt içindir, herhangi bir ücret alınmaz.</div>
+  </div>
+
+  <div id="formEkrani" class="screen">
+    <h2 id="formBaslik"></h2>
+    <form action="https://formsubmit.co/yusayalin40@gmail.com" method="POST">
+      <input type="text" name="isim" placeholder="İsim" required />
+      <input type="text" name="soyisim" placeholder="Soyisim" required />
+      <input type="tel" name="telefon" placeholder="Telefon Numarası" required />
+      <input type="hidden" name="_subject" id="konuAlani" value="Yeni Kayıt">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <button type="submit" class="submit-btn">Kayıt Ol</button>
+    </form>
+    <div class="not">⚠️ Bu işlem ön kayıt içindir, herhangi bir ücret alınmaz.</div>
+  </div>
+
+  <div class="bottom-buttons">
+    <button class="insta-btn" onclick="window.open('https://instagram.com/60yusa','_blank')">
+      <img class="icon" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" />
+      Creator: @60yusa
+    </button>
+  </div>
+
+  <script>
+    window.onload = () => {
+      setTimeout(() => {
+        document.getElementById("splash").style.opacity = "0";
+        setTimeout(() => {
+          document.getElementById("splash").style.display = "none";
+          document.getElementById("secimEkrani").classList.add("active");
+        }, 1000);
+      }, 3000);
+    };
+
+    function gosterForm(baslik) {
+      document.getElementById("secimEkrani").classList.remove("active");
+      document.getElementById("formEkrani").classList.add("active");
+      document.getElementById("formBaslik").innerText = baslik + " Ön Kayıt";
+      document.getElementById("konuAlani").value = "Yeni " + baslik + " Kaydı";
+    }
+  </script>
+
+</body>
+</html>
