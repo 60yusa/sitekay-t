@@ -1,217 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creator Yusa Ön Kayıt</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Site Bakımda — Yakında Yeniden Hizmetinizde</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', sans-serif;
-    }
-    body {
-      background-color: #0d0d0d;
-      color: white;
-      text-align: center;
-      padding: 20px;
-    }
-
-    #splash {
-      position: fixed;
-      inset: 0;
-      background: black;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      transition: opacity 1s ease;
-    }
-    #splash h1 {
-      font-size: 2.5em;
-      background: linear-gradient(90deg, red, blue, green, purple, cyan);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: glow 3s linear infinite;
-    }
-    @keyframes glow {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
-    }
-
-    .screen { display: none; }
-    .active { display: block; }
-
-    /* Paket butonları: içi siyah, etrafı rgb dönen */
-    .paketler button {
-      padding: 15px 30px;
-      margin: 10px;
-      font-size: 1em;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      background-color: #0d0d0d;
-      color: white;
-      cursor: pointer;
-      position: relative;
-      transition: 0.4s;
-      z-index: 0;
-    }
-    .paketler button::before {
-      content: "";
-      position: absolute;
-      top: -2px; left: -2px; right: -2px; bottom: -2px;
-      background: linear-gradient(45deg, red, blue, green, purple, cyan, red);
-      z-index: -1;
-      filter: blur(6px);
-      animation: glow-border 3s linear infinite;
-      border-radius: 12px;
-      opacity: 1;
-    }
-    .paketler button:hover {
-      transform: scale(1.05);
-    }
-
-    /* Instagram butonu rgb çerçeve ve logo */
-    .insta-btn {
-      padding: 15px 30px;
-      margin: 10px auto;
-      font-size: 1em;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      background-color: #1a1a1a;
-      color: white;
-      cursor: pointer;
-      position: relative;
-      transition: 0.4s;
-      display: inline-flex;
-      align-items: center;
-      z-index: 0;
-    }
-    .insta-btn::before {
-      content: "";
-      position: absolute;
-      top: -2px; left: -2px; right: -2px; bottom: -2px;
-      background: linear-gradient(45deg, red, blue, green, purple, cyan, red);
-      z-index: -1;
-      filter: blur(6px);
-      animation: glow-border 3s linear infinite;
-      border-radius: 12px;
-      opacity: 1;
-    }
-
-    .insta-btn:hover {
-      transform: scale(1.05);
-    }
-
-    @keyframes glow-border {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      max-width: 400px;
-      margin: 30px auto;
-    }
-    input {
-      padding: 12px;
-      border-radius: 8px;
-      border: none;
-      outline: none;
-      background-color: #222;
-      color: white;
-    }
-    input:focus {
-      animation: rgb-border 2s linear infinite;
-    }
-    @keyframes rgb-border {
-      0% { box-shadow: 0 0 5px red; }
-      25% { box-shadow: 0 0 5px blue; }
-      50% { box-shadow: 0 0 5px green; }
-      75% { box-shadow: 0 0 5px cyan; }
-      100% { box-shadow: 0 0 5px red; }
-    }
-    .submit-btn {
-      padding: 12px;
-      background: linear-gradient(to right, red, blue, green);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1em;
-      cursor: pointer;
-    }
-
-    .not { margin-top: 10px; font-size: 0.9em; color: #ccc; }
-
-    .icon {
-      vertical-align: middle;
-      margin-right: 8px;
-      height: 20px;
-    }
-
-    .bottom-buttons {
-      margin-top: 40px;
-    }
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#eab308;--white:#ffffff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Georgia, 'Times New Roman', Times, serif;background:linear-gradient(180deg,#071021 0%, #0f1724 100%);color:var(--white);-webkit-font-smoothing:antialiased}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:100%;max-width:980px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:32px;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{width:72px;height:72px;background:linear-gradient(135deg,#111827,#061226);display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700;font-size:20px;color:var(--accent);border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0;font-size:28px;letter-spacing:0.2px}
+    p.lead{color:var(--muted);margin-top:8px}
+    .main{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:24px}
+    .left{min-width:0}
+    .notice{background:rgba(234,179,8,0.06);color:var(--accent);padding:12px;border-radius:8px;border:1px solid rgba(234,179,8,0.08);font-weight:600}
+    .countdown{margin-top:18px}
+    .progress{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--accent),#ffda6a);transition:width .9s ease}
+    .steps{margin-top:18px}
+    .steps ol{margin:0 0 0 18px;color:var(--muted)}
+    .right{background:rgba(255,255,255,0.02);padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .contact{display:flex;align-items:center;gap:10px;margin-top:12px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.06);text-decoration:none;font-weight:600}
+    .instagram{display:inline-flex;align-items:center;gap:8px}
+    footer{margin-top:20px;color:var(--muted);font-size:13px}
+    @media (max-width:880px){.main{grid-template-columns:1fr;}.right{order:2}}
+    .meta{font-size:13px;color:var(--muted)}
+    /* small decorative icon */
+    .icon{width:18px;height:18px;display:inline-block}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-weight:700}
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <header>
+        <div class="logo">YT</div>
+        <div>
+          <h1>Site Bakımda — Kısa Sürede Yeniden Hizmette</h1>
+          <p class="lead">Sitenin güvenliği, performansı ve güncelliği için planlı bakım çalışması yapıyoruz. Bu süre zarfında bazı hizmetler geçici olarak kapalı olabilir.</p>
+        </div>
+      </header>
 
-  <div id="splash">
-    <h1>CREATOR-YUSA</h1>
-  </div>
+      <div class="main">
+        <div class="left">
+          <div class="notice">Şu an bakım aşamasındayız. Her şey yolunda — çalışmalar planlandığı şekilde ilerliyor.</div>
 
-  <div id="secimEkrani" class="screen">
-    <h2>Bir site paketi seçin</h2>
-    <div class="paketler">
-      <button onclick="gosterForm('Başlangıç Sitesi')">Başlangıç Sitesi</button>
-      <button onclick="gosterForm('Orta Düzey Site')">Orta Düzey Site</button>
-      <button onclick="gosterForm('Profesyonel Site')">Profesyonel Site</button>
+          <div class="countdown">
+            <p class="meta">İlerleme</p>
+            <div class="progress" aria-hidden="true"><i style="width:64%"></i></div>
+            <p style="margin-top:8px;color:var(--muted)">Tamamlanan: <strong>64%</strong> — kritik güncellemeler, test ve doğrulama aşamasında.</p>
+          </div>
+
+          <section class="steps" aria-labelledby="süreç">
+            <h3 id="süreç">Detaylı Bakım Süreci</h3>
+            <ol>
+              <li><strong>Ön Tespit (Analiz)</strong> — Mevcut sistem taraması, hata kayıtları incelenmesi ve önceliklerin belirlenmesi.</li>
+              <li><strong>Yedekleme</strong> — Tam dosya ve veritabanı yedeği oluşturulur (rollback için güvenli kopya).</li>
+              <li><strong>Güncellemeler &amp; Yama Uygulamaları</strong> — CMS, eklentiler, sunucu paketleri ve bağımlılıkların güncellenmesi.</li>
+              <li><strong>Güvenlik Denetimi</strong> — Açık portlar, zafiyet taraması, izin kontrolleri ve saldırı yüzeyi azaltma.</li>
+              <li><strong>Performans Optimizasyonu</strong> — Görseller, cache politikaları, sıkıştırma, CDN ve veri tabanı optimizasyonu.</li>
+              <li><strong>Fonksiyonel &amp; Kullanıcı Testleri</strong> — Kritik yollar test edilir (giriş, ödeme, form gönderimleri vb.).</li>
+              <li><strong>Canlıya Alma (Deploy)</strong> — Onay sonrası güncellemeler deploy edilir ve tekrar test yapılır.</li>
+              <li><strong>İzleme &amp; Son Kontroller</strong> — Log takibi ve 24-72 saat izleme ile olası geri bildirimler ele alınır.</li>
+            </ol>
+            <p style="color:var(--muted);margin-top:8px">Not: Yedekleme ve güvenlik ilk önceliğimizdir — gerektiğinde süreçte ek adımlar uygulanır.</p>
+          </section>
+
+          <footer>
+            <p>İletişim için: <span class="badge">Instagram: @60yusa</span></p>
+            <p class="meta">Acil destek için Instagram üzerinden <a href="https://instagram.com/60yusa" target="_blank" rel="noopener noreferrer" class="btn instagram">@60yusa</a> ile iletişime geçin.</p>
+          </footer>
+        </div>
+
+        <aside class="right" aria-labelledby="destek">
+          <h3 id="destek">Servis Durumu &amp; İletişim</h3>
+          <p class="meta">Aşağıdaki bilgiler talep eden kullanıcılar veya teknik ekip içindir.</p>
+
+          <ul style="margin-top:12px;color:var(--muted);padding-left:18px">
+            <li><strong>Teknik Sorumlu:</strong> Kaos / YT Elektronik</li>
+            <li><strong>İletişim (Instagram):</strong> @60yusa</li>
+            <li><strong>Beklenen Kontrol:</strong> Günlük doğrulama &amp; log incelemesi</li>
+            <li><strong>Geri Bildirim:</strong> Görülen hata bildirimleri incelendikten sonra önceliklendirilir</li>
+          </ul>
+
+          <div style="margin-top:14px">
+            <a href="https://instagram.com/60yusa" target="_blank" rel="noopener noreferrer" class="btn">Instagram — @60yusa</a>
+          </div>
+
+          <div style="margin-top:18px;border-top:1px dashed rgba(255,255,255,0.03);padding-top:12px;color:var(--muted)">
+            <p style="margin:0"><strong>Versiyon:</strong> 1.0.0</p>
+            <p style="margin:6px 0 0 0;font-size:13px">Otomatik güncellemeler sırasında kısa süreli kesintiler yaşanabilir. Anlayışınız için teşekkürler.</p>
+          </div>
+        </aside>
+      </div>
     </div>
-    <div class="not">⚠️ Bu işlemler ön kayıt içindir, herhangi bir ücret alınmaz.</div>
   </div>
-
-  <div id="formEkrani" class="screen">
-    <h2 id="formBaslik"></h2>
-    <form action="https://formsubmit.co/yusayalin40@gmail.com" method="POST">
-      <input type="text" name="isim" placeholder="İsim" required />
-      <input type="text" name="soyisim" placeholder="Soyisim" required />
-      <input type="tel" name="telefon" placeholder="Telefon Numarası" required />
-      <input type="hidden" name="_subject" id="konuAlani" value="Yeni Kayıt">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <button type="submit" class="submit-btn">Kayıt Ol</button>
-    </form>
-    <div class="not">⚠️ Bu işlem ön kayıt içindir, herhangi bir ücret alınmaz.</div>
-  </div>
-
-  <div class="bottom-buttons">
-    <button class="insta-btn" onclick="window.open('https://instagram.com/60yusa','_blank')">
-      <img class="icon" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" />
-      Creator: @60yusa
-    </button>
-  </div>
-
-  <script>
-    window.onload = () => {
-      setTimeout(() => {
-        document.getElementById("splash").style.opacity = "0";
-        setTimeout(() => {
-          document.getElementById("splash").style.display = "none";
-          document.getElementById("secimEkrani").classList.add("active");
-        }, 1000);
-      }, 3000);
-    };
-
-    function gosterForm(baslik) {
-      document.getElementById("secimEkrani").classList.remove("active");
-      document.getElementById("formEkrani").classList.add("active");
-      document.getElementById("formBaslik").innerText = baslik + " Ön Kayıt";
-      document.getElementById("konuAlani").value = "Yeni " + baslik + " Kaydı";
-    }
-  </script>
-
 </body>
 </html>
